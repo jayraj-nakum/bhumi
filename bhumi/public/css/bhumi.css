@@ -1,0 +1,54 @@
+/* Bhumi brand colour, on the desk and on website pages (the login page included).
+   Frappe draws primary buttons, checkboxes, radios and active tabs from these variables. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+	--bhumi-blue: #2563eb;
+	--bhumi-blue-hover: #1d4ed8;
+	--primary: var(--bhumi-blue);
+	--primary-color: var(--bhumi-blue);
+	--brand-color: var(--bhumi-blue);
+	--btn-primary: var(--bhumi-blue);
+	--dt-primary-color: var(--bhumi-blue);
+}
+
+/* White text on blue in both themes; the dark theme would otherwise draw dark text. */
+.btn.btn-primary {
+	color: #fff;
+	border-color: var(--bhumi-blue);
+}
+
+.btn.btn-primary:hover,
+.btn.btn-primary:focus-visible {
+	background-color: var(--bhumi-blue-hover);
+	color: #fff;
+}
+
+.btn.btn-primary:active,
+[data-theme="dark"] .btn-primary:active {
+	background-color: var(--bhumi-blue-hover) !important;
+	color: #fff !important;
+}
+
+/* The newer "espresso" buttons (Add User, Continue on the login page...) read their own
+   variables. Coloured variants such as red keep theirs, because their selectors are stronger. */
+.es-button {
+	--bt-solid-bg: var(--bhumi-blue);
+	--bt-solid-bg-hover: var(--bhumi-blue-hover);
+	--bt-solid-bg-active: var(--bhumi-blue-hover);
+	--bt-solid-fg: #fff;
+}
+
+/* Login page: the wide "BHUMI PRECISION" logo in place of the square mark. Both share one
+   setting (Website Settings > App Logo) with the side rail, whose slot is square. */
+.page-card-head:has(> img.app-logo) > img.app-logo {
+	display: none;
+}
+
+.page-card-head:has(> img.app-logo)::before {
+	content: "";
+	display: block;
+	width: 155px;
+	height: 36px;
+	background: url("/assets/bhumi/images/bhumi-logo.png") left center / contain no-repeat;
+}
